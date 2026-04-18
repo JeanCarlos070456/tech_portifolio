@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import folium
 from folium.plugins import MarkerCluster
@@ -12,6 +14,20 @@ from data.mapas import MAPAS
 st.set_page_config(**SITE_CONFIG)
 load_css()
 render_sidebar()
+
+
+def render_static_map_card(image_path: Path, title: str, description: str) -> None:
+    st.markdown('<div class="custom-card static-map-card">', unsafe_allow_html=True)
+    st.markdown(f'<div class="card-title">{title}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="card-description">{description}</div>', unsafe_allow_html=True)
+
+    if image_path.exists():
+        st.image(str(image_path), width="stretch")
+    else:
+        st.warning(f"Imagem não encontrada: {image_path.name}")
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
 
 render_section_title(
     "Mapas",
@@ -46,7 +62,7 @@ st.markdown("<hr class='hr-soft'>", unsafe_allow_html=True)
 
 render_section_title(
     "Mapa Modelo",
-    "Modelo interativo  ao desenvolvimento de soluções geográficas em Python, Streamlit e Folium aplicados a saúde Dígital."
+    "Modelo interativo ao desenvolvimento de soluções geográficas em Python, Streamlit e Folium aplicados à saúde digital."
 )
 
 st.markdown(
@@ -144,7 +160,7 @@ st_folium(
     mapa_demo,
     width="stretch",
     height=560,
-    returned_objects=[]
+    returned_objects=[],
 )
 
 st.markdown(
@@ -164,4 +180,52 @@ st.markdown(
     </div>
     """,
     unsafe_allow_html=True,
+)
+
+st.markdown("<hr class='hr-soft'>", unsafe_allow_html=True)
+
+# Caminho da pasta de mapas estáticos
+base_dir = Path(__file__).resolve().parents[1]
+map_dir = base_dir / "map"
+
+render_section_title(
+    "Mapas Analíticos Estáticos",
+    "Mapas produzidos para análise territorial, ambiental e comparação espacial aplicada à saúde."
+)
+
+render_static_map_card(
+    map_dir / "cobertura_arbonea.png",
+    "Cobertura Arbórea",
+    "Mapa utilizado para comparar a cobertura de vegetação entre o Sol Nascente e o Plano Piloto, em uma análise de saúde ambiental voltada à comparação entre populações e território."
+)
+
+render_static_map_card(
+    map_dir / "quilombo_mesquita.png",
+    "Área de Cobertura do Território Quilombola de Mesquita",
+    "Mapa da área de cobertura do território quilombola de Quilombo Mesquita, localizado em Cidade Ocidental."
+)
+
+render_static_map_card(
+    map_dir / "hipsometria.png",
+    "Hipsometria do Território Quilombo Mesquita",
+    "Mapa hipsométrico do território Quilombo Mesquita, voltado à leitura das variações altimétricas e interpretação territorial."
+)
+
+st.markdown("<hr class='hr-soft'>", unsafe_allow_html=True)
+
+render_section_title(
+    "Mapas Epidemiológicos",
+    "Mapas temáticos voltados à leitura de distribuição espacial de eventos e indicadores em saúde."
+)
+
+render_static_map_card(
+    map_dir / "mapa_obitos.png",
+    "Óbitos por Ano de Processamento em 2025",
+    "Mapa de óbitos por ano de processamento em 2025 nos municípios de Luziânia, Cristalina, Valparaíso de Goiás, Cidade Ocidental e Quilombo Mesquita. Dados fornecidos pelo TABNET/DATASUS em 28/04/2025."
+)
+
+render_static_map_card(
+    map_dir / "Taxa_de_incidencia_2023.png",
+    "Incidência de Sífilis Congênita em 2023",
+    "Mapa de incidência de sífilis congênita em 2023 no Rio Grande do Sul, Brasil. Dados fornecidos pelo Ministério da Saúde."
 )

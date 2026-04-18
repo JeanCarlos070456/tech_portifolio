@@ -1,6 +1,6 @@
 MAPAS = [
     {
-        "nome": "Sara- Sistema Analítico de Resídups e Ambiente do Sol Nascente 2025",
+        "nome": "Sara- Sistema Analítico de Resíduos e Ambiente do Sol Nascente 2025",
         "descricao": "Sistema que análisa dados de descarte de resíduos no território do Sol Nascente utilizando pontos geoespaciais utilizados em periodo de pesquisa.",
         "stack": ["Python", "Streamlit", "Folium", "GeoPandas", "GeoServer", "MinIO"],
         "link": "https://sistem.streamlit.app/",

@@ -118,4 +118,4 @@ with col_b:
         unsafe_allow_html=True,
     )
 
-st.caption("Projeto pronto para evolução: basta substituir os links placeholder pelos links reais de artigos, mapas e projetos.")
+st.caption("Autor: Jean Carlos Custódio da Silva/ email: jeancarloscustodio0@gmail.com")

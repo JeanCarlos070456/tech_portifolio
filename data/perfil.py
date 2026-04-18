@@ -1,5 +1,5 @@
 PERFIL = {
-    "nome": "Jean Carlos Custódio",
+    "nome": "Jean Carlos Custódio da Silva",
     "titulo": "Sanitarista | Engenheiro de Software | Saúde Digital | Geoprocessamento em Saúde",
     "resumo": (
         "Sanitarista com experiência em análise de dados em saúde, georreferenciamento, "
@@ -35,6 +35,7 @@ FORMACAO = [
     "Técnico em Controle Ambiental — IFB (2016–2019)",
     "Bacharelado em Saúde Coletiva — UnB (2019–2024)",
     "Engenharia de Software — UCB (2024–Atual)",
+    "Especialista em Ciência Técnologia e Sociedade- UnB (2024-2025)"
 ]
 
 CURSOS = [
@@ -57,12 +58,12 @@ HABILIDADES = [
     "Análise e tratamento de dados",
     "Dashboards para apresentação de dados",
     "Monitoramento e avaliação em saúde",
-    "Prompts e uso de IA para gestão de dados em saúde",
+
 ]
 
 HISTORICO = [
     {
-        "titulo": "SES-DF — Consultor CIEGES-DF/DGIE (Atual)",
+        "titulo": "SES-DF — Consultor SETIS/DGIE (2025/2026)",
         "descricao": [
             "Criação de mapas interativos utilizando Python e Streamlit.",
             "Análise de dados e construção de projetos para automação de tecnologias do InfoSaúde.",
@@ -99,8 +100,8 @@ HISTORICO = [
 
 PRODUCAO_E_ATUACAO = [
     "Pesquisador em Saúde Coletiva.",
-    "Monitor da disciplina de Epidemiologia em Gestão de Saúde.",
-    "Atuação em Saúde e Meio Ambiente, Epidemiologia Ambiental, Geoprocessamento e Tecnologias de Análise de Dados em Saúde.",
+    "Monitor em Epidemiologia em Gestão de Saúde.",
+    "Atuação em sistemas web, streamlit,python para georreferenciamneto, desenvolvimento de software, saúde e Meio Ambiente, Epidemiologia Ambiental, Geoprocessamento e Tecnologias de Análise de Dados em Saúde.",
     "Membro de iniciativas ligadas a risco habitacional em áreas ambientais vulneráveis, segurança cibernética e aplicações de IA na saúde pública.",
-    "Membro fundador da empresa júnior SaucoTech.",
+    "Membro fundador da empresa SaucoTech.",
 ]
