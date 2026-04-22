@@ -401,3 +401,122 @@ hr {
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
 }
+
+.tech-intro-card {
+    margin-bottom: 1.2rem;
+}
+
+.tech-showcase-card {
+    border-left: 6px solid #19BCBF;
+    padding: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.tech-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #026999;
+    background: rgba(2, 105, 153, 0.08);
+    border: 1px solid rgba(2, 105, 153, 0.16);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+}
+
+.tech-spacer {
+    height: 1.2rem;
+}
+
+.tech-preview-card {
+    margin-bottom: 1rem;
+    border-left: 6px solid #F2AF21;
+}
+
+.embed-wrapper {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.embed-note {
+    background: rgba(2, 105, 153, 0.06);
+    border: 1px solid rgba(2, 105, 153, 0.15);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    color: #1A2762;
+    margin-top: 0.8rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.tech-intro-card {
+    margin-bottom: 1.2rem;
+}
+
+.tech-showcase-card {
+    border-left: 6px solid #19BCBF;
+    padding: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.tech-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #026999;
+    background: rgba(2, 105, 153, 0.08);
+    border: 1px solid rgba(2, 105, 153, 0.16);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+}
+
+.tech-spacer {
+    height: 1.2rem;
+}
+
+.tech-preview-card {
+    margin-bottom: 1rem;
+    border-left: 6px solid #F2AF21;
+}
+
+.embed-note {
+    background: rgba(2, 105, 153, 0.06);
+    border: 1px solid rgba(2, 105, 153, 0.15);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    color: #1A2762;
+    margin-top: 0.8rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.preview-link {
+    display: block;
+    text-decoration: none;
+    margin-top: 0.8rem;
+    margin-bottom: 1.4rem;
+}
+
+.tech-preview-image {
+    width: 100%;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.tech-preview-image:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(12, 24, 82, 0.14);
+    border-color: rgba(25, 188, 191, 0.35);
+}
