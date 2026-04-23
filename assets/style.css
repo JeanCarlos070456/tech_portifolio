@@ -520,3 +520,31 @@ hr {
     box-shadow: 0 14px 32px rgba(12, 24, 82, 0.14);
     border-color: rgba(25, 188, 191, 0.35);
 }
+/* extract data na pagina de tecnologias desenvolvidas/*
+/* expanders técnicos da página de tecnologias */
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+}
+
+[data-testid="stExpander"] details {
+    border-radius: 18px;
+}
+
+[data-testid="stExpander"] summary {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+[data-testid="stExpander"] .streamlit-expanderContent {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+[data-testid="stCodeBlock"] {
+    border-radius: 16px;
+}

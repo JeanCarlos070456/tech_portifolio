@@ -13,14 +13,15 @@ st.set_page_config(**SITE_CONFIG)
 load_css()
 render_sidebar()
 
-# Coloque aqui o link real do seu sistema
-TECH_SYSTEM_URL = "https://SEU-LINK-AQUI.streamlit.app/"
-
-# Coloque a imagem preview do sistema dentro de assets/
+TECH_SYSTEM_URL = "https://sistemadequalidadedoar.streamlit.app"
 PREVIEW_IMAGE_NAME = "qualidade_ar.png"
 
 
-def render_clickable_image(image_path: Path, target_url: str, alt_text: str = "Preview do sistema") -> None:
+def render_clickable_image(
+    image_path: Path,
+    target_url: str,
+    alt_text: str = "Preview do sistema",
+) -> None:
     if not image_path.exists():
         st.warning(f"Imagem não encontrada em assets/: {image_path.name}")
         return
@@ -44,25 +45,129 @@ def render_clickable_image(image_path: Path, target_url: str, alt_text: str = "P
     )
 
 
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+
+def resolve_example_file(filename: str) -> Path | None:
+    """
+    Procura os arquivos do sistema extract data em alguns locais possíveis.
+    Prioridade:
+    1) raiz do projeto
+    2) pasta system_extract_data/
+    3) pasta assets/system_extract_data/
+    """
+    candidates = [
+        BASE_DIR / filename,
+        BASE_DIR / "system_extract_data" / filename,
+        BASE_DIR / "assets" / "system_extract_data" / filename,
+    ]
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    return None
+
+
+def read_text_file(filename: str) -> str | None:
+    file_path = resolve_example_file(filename)
+    if file_path is None:
+        return None
+
+    try:
+        return file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return file_path.read_text(encoding="latin-1")
+
+
+def render_code_expander(title: str, filename: str, language: str = "python") -> None:
+    content = read_text_file(filename)
+
+    with st.expander(title, expanded=False):
+        if content is None:
+            st.warning(
+                f"Arquivo não encontrado: {filename}. "
+                f"Coloque-o na raiz do projeto, em system_extract_data/ "
+                f"ou em assets/system_extract_data/."
+            )
+        else:
+            if filename.lower().endswith(".md"):
+                st.markdown(content)
+            else:
+                st.code(content, language=language)
+
+
+def render_extract_data_system() -> None:
+    st.markdown(
+        """
+        <div class="custom-card tech-preview-card">
+            <div class="tech-label">SISTEMA DE EXTRAÇÃO DOCUMENTAL</div>
+            <div class="card-title">Sistema de Coleta e Extração de Dados em PDF e DOCX</div>
+            <div class="card-description">
+                Solução desenvolvida para receber documentos e automatizar a extração de tabelas,
+                imagens e gráficos, facilitando fluxos de raspagem, estruturação e reaproveitamento
+                de dados em arquivos técnicos. O sistema lê documentos PDF e Word, extrai tabelas
+                para CSV e salva imagens/gráficos em PNG para posterior análise.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    render_badges(
+        [
+            "Python",
+            "Processamento de Documentos",
+            "PDF",
+            "DOCX",
+            "Camelot",
+            "pdfplumber",
+            "PyMuPDF",
+            "python-docx",
+            "Extração de Tabelas",
+            "Extração de Imagens",
+        ]
+    )
+
+    st.markdown(
+        """
+        <div class="embed-note">
+            Abaixo estão os arquivos principais do sistema, apresentados como documentação técnica
+            e transparência de implementação. O README aparece como texto e os arquivos-fonte são
+            exibidos em expanders com o código completo.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    render_code_expander("README.md", "README.md", language="markdown")
+    render_code_expander("extract_data.py", "extract_data.py", language="python")
+    render_code_expander("data_table.py", "data_table.py", language="python")
+    render_code_expander("data_image.py", "data_image.py", language="python")
+    render_code_expander("requirements.txt", "requirements.txt", language="text")
+
+    st.markdown("<div class='tech-spacer'></div>", unsafe_allow_html=True)
+
+
 render_section_title(
     "Tecnologias Desenvolvidas",
-    "Competências organizadas por blocos de aplicação, com foco em saúde digital, dados, software e soluções tecnológicas aplicadas."
+    "Competências organizadas por blocos de aplicação, com foco em saúde digital, dados, software e soluções tecnológicas aplicadas.",
 )
 
-st.markdown(
-    """
-    <div class="custom-card tech-intro-card">
-        <div class="card-title">Tecnologia aplicada à entrega</div>
-        <div class="card-description">
-            Esta seção apresenta competências organizadas por eixos de desenvolvimento, análise,
-            geotecnologias, visualização e inteligência aplicada à saúde. A proposta não é apenas listar
-            ferramentas, mas demonstrar capacidades reais de construção de soluções digitais, sistemas
-            analíticos, painéis e produtos voltados ao apoio à gestão e ao território.
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+# st.markdown(
+#     """
+#     <div class="custom-card tech-intro-card">
+#         <div class="card-title">Tecnologia aplicada à entrega</div>
+#         <div class="card-description">
+#             Esta seção apresenta competências organizadas por eixos de desenvolvimento, análise,
+#             geotecnologias, visualização e inteligência aplicada à saúde. A proposta não é apenas listar
+#             ferramentas, mas demonstrar capacidades reais de construção de soluções digitais, sistemas
+#             analíticos, painéis e produtos voltados ao apoio à gestão e ao território.
+#         </div>
+#     </div>
+#     """,
+#     unsafe_allow_html=True,
+# )
 
 for bloco in TECNOLOGIAS:
     st.markdown(
@@ -76,13 +181,18 @@ for bloco in TECNOLOGIAS:
         unsafe_allow_html=True,
     )
     render_badges(bloco["itens"])
+
+    if bloco["categoria"].strip().lower() == "linguagens e desenvolvimento":
+        st.markdown("<div class='tech-spacer'></div>", unsafe_allow_html=True)
+        render_extract_data_system()
+
     st.markdown("<div class='tech-spacer'></div>", unsafe_allow_html=True)
 
 st.markdown("<hr class='hr-soft'>", unsafe_allow_html=True)
 
 render_section_title(
     "Sistema de Análise de Qualidade do Ar - Santa Luzia (DF)",
-    "Sistema utilizado para monitorar e avaliar a qualidade dos dados de temperatura, umidade e radiação, utilizando o equipalemnto data Log modelo: HOBO MX1102A, instalado no território de Santa Luzia, região administrativa do Distrito Federal. O sistema é desenvolvido em Streamlit e utiliza Python para análise de dados, visualização e monitoramento operacional."
+    "Sistema utilizado para monitorar e avaliar dados de temperatura, umidade e radiação, com uso do equipamento Data Logger HOBO MX1102A, instalado no território de Santa Luzia, no Distrito Federal. O sistema foi desenvolvido em Streamlit com Python para análise de dados, visualização e monitoramento operacional.",
 )
 
 st.markdown(
@@ -91,31 +201,41 @@ st.markdown(
         <div class="tech-label">SISTEMA EM DESTAQUE</div>
         <div class="card-title">Painel Analítico Integrado</div>
         <div class="card-description">
-            Com a possibilidade de visualização tanto de painel quanto de mapa, o sistema análitico de qualidade do ar pode eportar sua an[alise já em formato pdf pronto para o compartilhamento da informação. Podendo integrar vários data log em um sistema integrado onde ao exportar os arquivos do aparelho já vincula aos paineis analiticos e espaciais, levando em consideração a latitude e a longitude d eonde o aparelho foi colocado.]
+            O sistema permite visualização em formato de painel e mapa, além da exportação da análise em
+            PDF para compartilhamento da informação. Também pode integrar múltiplos data loggers em um
+            sistema unificado, vinculando automaticamente os arquivos exportados do equipamento aos
+            painéis analíticos e espaciais, considerando a latitude e longitude do local de instalação.
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-render_badges(["Python", "Streamlit", "Análise de Dados", "Saúde Digital", "Geoprocessamento de dados"])
+render_badges(
+    [
+        "Python",
+        "Streamlit",
+        "Análise de Dados",
+        "Saúde Digital",
+        "Geoprocessamento de Dados",
+    ]
+)
 
 st.markdown(
     """
     <div class="embed-note">
-        Clique na imagem abaixo para abrir o sistema...
+        Clique na imagem abaixo para abrir o sistema.
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-base_dir = Path(__file__).resolve().parents[1]
-preview_img = base_dir / "assets" / PREVIEW_IMAGE_NAME
+preview_img = BASE_DIR / "assets" / PREVIEW_IMAGE_NAME
 
 render_clickable_image(
     preview_img,
     TECH_SYSTEM_URL,
-    alt_text="Painel analítico integrado",
+    alt_text="Sistema de análise de qualidade do ar",
 )
 
 st.markdown(
