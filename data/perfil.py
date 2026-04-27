@@ -63,6 +63,14 @@ HABILIDADES = [
 
 HISTORICO = [
     {
+        "titulo": "SES-DF — Consultor SUPLANS/DIMOAS (Atual)",
+        "descricao": [
+            "Criação de sistemas e automação de processos para o monitoramento e avaliação em Saúde.",
+            "Análise de dados e construção de projetos para automação de tecnologias.",
+            "Desenvolvimento Full Stack na Inteligência Artificial de Monitoramento e Avaliação de Custos em Saúde MAIC-Ai.",
+        ],
+    },
+    {
         "titulo": "SES-DF — Consultor SETIS/DGIE (2025/2026)",
         "descricao": [
             "Criação de mapas interativos utilizando Python e Streamlit.",
@@ -91,7 +99,7 @@ HISTORICO = [
         ],
     },
     {
-        "titulo": "Escola de Educação Infantil Garatuja — CLT (2020–2024)",
+        "titulo": "Escola de Educação Infantil Garatuja — (2020–2024)",
         "descricao": [
             "Professor de Jiu-Jitsu para Maternal II, Jardim I e Jardim II, com foco em desenvolvimento motor e socioemocional.",
         ],

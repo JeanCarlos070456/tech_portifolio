@@ -520,6 +520,7 @@ hr {
     box-shadow: 0 14px 32px rgba(12, 24, 82, 0.14);
     border-color: rgba(25, 188, 191, 0.35);
 }
+
 /* extract data na pagina de tecnologias desenvolvidas/*
 /* expanders técnicos da página de tecnologias */
 
@@ -547,4 +548,38 @@ hr {
 
 [data-testid="stCodeBlock"] {
     border-radius: 16px;
+}
+
+/* sem rolagem na sidebar:
+
+/* sidebar fixa, sem rolagem, com conteúdo centralizado */
+section[data-testid="stSidebar"] {
+    min-width: 408px !important;
+    max-width: 408px !important;
+}
+
+section[data-testid="stSidebar"]>div {
+    width: 408px !important;
+}
+
+[data-testid="stSidebarContent"] {
+    height: 100vh !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* centraliza verticalmente */
+    padding-top: 1.2rem !important;
+    padding-bottom: 1.2rem !important;
+}
+
+[data-testid="stSidebarContent"]>div {
+    width: 100%;
+}
+
+/* melhora o respiro interno */
+[data-testid="stSidebar"] .block-container,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
 }
